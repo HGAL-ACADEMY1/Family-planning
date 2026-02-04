@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Planning - HGAL Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #121212; /* Deep Charcoal */
+            background-image: linear-gradient(180deg, #1a1b1e 0%, #121212 100%);
+            background-attachment: fixed;
+            color: #E0E0E0; /* High contrast off-white */
+            font-family: 'Merriweather', serif;
+            font-size: 26px; /* Requested size */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* SCROLL PROGRESS BAR */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: #4ADE80; /* Soft Green */
+            width: 0%;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+        }
+
+        /* LOGO STYLES */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeInLogo 1.5s ease-out forwards;
+        }
+
+        .logo-img {
+            width: 80%;
+            max-width: 400px; 
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
+        }
+
+        @keyframes fadeInLogo {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TEXT ANIMATIONS (SCROLL POP) */
+        .scroll-item {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 40px; /* Spacing between "messages" */
+        }
+
+        .scroll-item.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* TYPOGRAPHY HIGHLIGHTS */
+        strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .highlight {
+            color: #818cf8; /* Soft Indigo for terms */
+            font-weight: 700;
+        }
+
+        .warning {
+            color: #f87171; /* Soft Red for warnings */
+        }
+
+        .good-news {
+            color: #4ADE80; /* Green for benefits */
+        }
+
+        /* DECISION CARDS (For Choosing Methods) */
+        .decision-card {
+            background: #1e1e1e;
+            border-left: 5px solid #818cf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .prefer { color: #4ADE80; }
+        .avoid { color: #f87171; }
+
+        /* LISTS (Chat Style) */
+        ul, ol {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 4px solid #555;
+        }
+
+        /* Numbered steps styling */
+        .step-list {
+            counter-reset: step-counter;
+        }
+        
+        .step-list li {
+            position: relative;
+            padding-left: 45px;
+            border-left: none;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 30px;
+            height: 30px;
+            background-color: #555;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* METHOD RATINGS (Stars) */
+        .stars {
+            color: #FBBF24; /* Gold */
+            letter-spacing: 2px;
+        }
+
+        /* VIP BUTTON AREA */
+        .vip-container {
+            margin-top: 60px;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(145deg, #1e1e1e, #252525);
+            border-radius: 20px;
+            border: 1px solid #333;
+        }
+
+        .vip-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 20px 50px;
+            background-color: #2563EB; /* Blue */
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            animation: pulseBtn 2s infinite;
+            transition: transform 0.2s;
+        }
+
+        .vip-btn:hover {
+            transform: scale(1.05);
+            background-color: #1d4ed8;
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        /* RESPONSIVE TWEAKS */
+        @media (max-width: 600px) {
+            body {
+                font-size: 20px; /* Slightly smaller for very small phones, but still big */
+            }
+            .container {
+                padding: 20px 15px 80px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Logo -->
+        <div class="logo-container">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="logo-img">
+        </div>
+
+        <!-- Lecture Start -->
+        <div class="scroll-item">
+            Hello, class! 👋 Welcome to today’s session. I’m so glad you’re here.
+        </div>
+
+        <div class="scroll-item">
+            Today, we are going to explore a very special topic called <span class="highlight">Family Planning</span>.
+        </div>
+
+        <div class="scroll-item">
+            Now, imagine you are building a beautiful garden. You want to decide exactly <strong>how many</strong> flowers you want to grow and exactly <strong>when</strong> you want to plant them, right? 🌱
+        </div>
+
+        <div class="scroll-item">
+            Family planning is just like that! It is simply having the number of children you want, exactly <strong>when</strong> you want them.
+        </div>
+
+        <div class="scroll-item">
+            If you decide to wait a little while before having children, there are special ways to prevent pregnancy. We call these <strong>family planning methods</strong>, child spacing methods, or simply, contraception. 🛡️
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">Why is this so important?</span> Let's talk about the benefits.
+        </div>
+
+        <div class="scroll-item">
+            Did you know that every year, half a million women sadly pass away because of problems from pregnancy, childbirth, and unsafe abortions? That is a very big number. 😔
+        </div>
+
+        <div class="scroll-item">
+            The good news? <span class="good-news">Most of these tragedies could be prevented by family planning!</span>
+        </div>
+
+        <div class="scroll-item">
+            In poorer places, almost half of all deaths in women who are old enough to have babies are caused by pregnancy problems. Family planning acts like a shield to stop these pregnancies and deaths. 🦸‍♀️
+        </div>
+
+        <div class="scroll-item">
+            Specifically, family planning helps us avoid four major dangers. We can call them the <strong>Four "Too's"</strong>:
+        </div>
+
+        <div class="scroll-item">
+            ⏳ <strong>1. Too Soon:</strong> <br>
+            If a girl has a baby before she is 18 years old, her body hasn't finished growing yet. She is much more likely to die in childbirth. Also, sadly, her baby has a higher chance of dying in the first year.
+        </div>
+
+        <div class="scroll-item">
+            🛑 <strong>2. Too Late:</strong> <br>
+            Just like being too young, being older can be risky too. Older women face more danger in child bearing, especially if they already have health issues or have had many children before.
+        </div>
+
+        <div class="scroll-item">
+            🗓️ <strong>3. Too Close:</strong> <br>
+            A woman's body is amazing, but it needs rest! It needs time to heal and recover between pregnancies. Having babies too close together doesn't give the body enough time to recharge.
+        </div>
+
+        <div class="scroll-item">
+            👨‍👩‍👧‍👦 <strong>4. Too Many:</strong> <br>
+            A woman who has more than 4 children has a greater risk of death after childbirth from bleeding and other causes.
+        </div>
+
+        <div class="scroll-item">
+            Okay, let's now move on to the happier side of things! Apart from saving lives, what are the other benefits? 🌟
+        </div>
+
+        <div class="scroll-item">
+            ✅ <strong>Healthier Families:</strong> Mothers and babies will be healthier because we avoid those risky pregnancies we just talked about.
+        </div>
+
+        <div class="scroll-item">
+            ✅ <strong>More Food:</strong> Having fewer children means there is more food to go around for each child. 🍲
+        </div>
+
+        <div class="scroll-item">
+            ✅ <strong>Education:</strong> Waiting to have children allows young men and women time to finish their education. 🎓
+        </div>
+
+        <div class="scroll-item">
+            ✅ <strong>Time:</strong> Fewer children can mean more time for yourselves and your children.
+        </div>
+
+        <div class="scroll-item">
+            And here is a secret bonus... Family planning can help you and your partner enjoy sex more! Why? Because you are not afraid of unwanted pregnancy. 😉
+        </div>
+
+        <div class="scroll-item">
+            Plus, some methods have extra health powers. For example, condoms can help protect against the spread of sexually transmitted infections (STIs), including HIV. Hormonal methods can help with irregular bleeding and pain during a woman’s monthly bleeding.
+        </div>
+
+        <div class="scroll-item">
+            Now that we understand <strong>why</strong> it is good, let’s talk about <strong>how</strong> it works.
+        </div>
+
+        <div class="scroll-item">
+            I’m going to walk you through a chart of the different methods. We will use stars (★) to show how well they work to prevent pregnancy.
+        </div>
+
+        <div class="scroll-item">
+            ⚠️ <em>Remember: If a method has fewer stars, it's usually because people make mistakes when using it. If a man and woman use it correctly every time they have sex, the method will work better!</em>
+        </div>
+
+        <div class="scroll-item">
+            Let's dive into the methods! 🏊‍♂️
+        </div>
+
+        <!-- Method 1 -->
+        <div class="scroll-item">
+            🛡️ <strong>1. The Condom (For Men)</strong> <br>
+            <span class="stars">★★ (Good)</span><br>
+            Most effective when used with spermicide and water-based lubricant. It is a superstar because you use it with other methods to prevent STIs!
+        </div>
+
+        <!-- Method 2 -->
+        <div class="scroll-item">
+            🛡️ <strong>2. The Condom (For Women)</strong> <br>
+            <span class="stars">★★ (Good)</span><br>
+            Similar to the male version, providing good protection.
+        </div>
+
+        <!-- Method 3 -->
+        <div class="scroll-item">
+            🛁 <strong>3. The Diaphragm</strong> <br>
+            <span class="stars">★★ (Good)</span><br>
+            This works most effective when used with spermicide. It only works if you use the correct size!
+        </div>
+
+        <!-- Method 4 -->
+        <div class="scroll-item">
+            🧪 <strong>4. Spermicide</strong> <br>
+            <span class="stars">★ (Some Protection)</span><br>
+            Note: Skin allergy. More effective when used with another barrier method like diaphragm or condom.
+        </div>
+
+        <!-- Method 5 -->
+        <div class="scroll-item">
+            💊 <strong>5. Hormonal Methods (Pills, Patch, Injections)</strong> <br>
+            <span class="stars">★★★ (Very Good)</span><br>
+            Side effects: Nausea, headaches, changes in monthly bleeding. <span class="warning">Warning:</span> These can be dangerous for women with certain health problems.
+        </div>
+
+        <!-- Method 6 -->
+        <div class="scroll-item">
+            🩹 <strong>6. Implants</strong> <br>
+            <span class="stars">★★★★ (The Best!)</span><br>
+            Side effects: Changes in monthly bleeding.
+        </div>
+
+        <!-- Method 7 -->
+        <div class="scroll-item">
+            ⚓ <strong>7. The IUD</strong> <br>
+            <span class="stars">★★★★ (The Best!)</span><br>
+            Side effects: Heavy and painful monthly bleeding. This method may be dangerous for women with certain health problems.
+        </div>
+
+        <!-- Method 8 -->
+        <div class="scroll-item">
+            🚫 <strong>8. Sex without Intercourse</strong> <br>
+            <span class="stars">★★★★ (The Best!)</span><br>
+            (Penis not inside vagina at all). Sexual touch rarely passes STIs. Oral sex is less likely to pass STIs. Anal sex easily passes STIs.
+        </div>
+
+        <!-- Method 9 -->
+        <div class="scroll-item">
+            🍼 <strong>9. Breastfeeding</strong> <br>
+            <span class="stars">★★★ (Very Good)</span><br>
+            (During the first 6 months only). To be effective, a woman must give her baby only breast milk, and her monthly bleeding must not have returned.
+        </div>
+
+        <!-- Method 10 -->
+        <div class="scroll-item">
+            📅 <strong>10. Fertility Awareness</strong> <br>
+            <span class="stars">★★ (Good)</span><br>
+            A woman must understand when she is fertile and be able to choose when to have sex with intercourse.
+        </div>
+
+        <!-- Method 11 -->
+        <div class="scroll-item">
+            ✂️ <strong>11. Sterilization</strong> <br>
+            <span class="stars">★★★★ (The Best!)</span><br>
+            A woman or a man will never be able to have babies after this operation.
+        </div>
+
+        <!-- Method 12 -->
+        <div class="scroll-item">
+            ↩️ <strong>12. Pulling Out (Withdrawal)</strong> <br>
+            <span class="stars">★ (Some Protection)</span><br>
+            More effective when used with another method like spermicide or diaphragm.
+        </div>
+
+        <div class="scroll-item">
+            Whew! That was a lot of options, wasn't it? 😅
+        </div>
+
+        <div class="scroll-item">
+            Next, we’ll look at <strong>Choosing to use Family Planning.</strong>
+        </div>
+
+        <div class="scroll-item">
+            This is very important: <strong>You have a right to make your own decisions about family planning.</strong> 💪
+        </div>
+
+        <div class="scroll-item">
+            Some women want a lot of children—especially in communities where poor people are denied a fair share of land, resources, and social benefits. This is because children help with work and provide care for their parents in old age. In these places, having just a few children may be a privilege only wealthier people can afford.
+        </div>
+
+        <div class="scroll-item">
+            Other women may want to limit the number of children they have. This often happens where women have opportunities to study and earn income, and where they can negotiate with men in a more equal way.
+        </div>
+
+        <div class="scroll-item">
+            No matter where a woman lives, she will be healthier if she has control over how many children she has, and when she will have them. Still, deciding to use—or not to use—family planning should always be a woman’s choice.
+        </div>
+
+        <div class="scroll-item">
+            At this point, it’s important to consider... <strong>Talking with your husband or partner about family planning.</strong> 🗣️
+        </div>
+
+        <div class="scroll-item">
+            It is best if you can talk together with your husband or partner about choosing to use family planning and what method you will use.
+        </div>
+
+        <div class="scroll-item">
+            Some men do not want their wives to use family planning, often because they do not know very much about how different methods work. A man may worry about his wife’s health, because he has heard stories about the dangers of family planning.
+        </div>
+        
+        <div class="scroll-item">
+            He may fear that if a woman uses family planning, she will have sex with another man. Or he may also think it is ‘manly’ to have lots of children. 🦁
+        </div>
+
+        <div class="scroll-item">
+            Try sharing the information in this chapter with your partner. It may help him understand that:
+            <ul>
+                <li>family planning will allow him to take better care of you and your children.</li>
+                <li>child spacing is safer for you and your children.</li>
+                <li>family planning can make sex with him more pleasant, because neither of you will have to worry about an unplanned pregnancy. Being protected against unwanted pregnancy will not make you want to have sex with other men.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            If your husband still does not want you to use family planning even after learning about its benefits, you must decide whether you will use family planning anyway. If you do, you may need to choose a method that can be used without your partner knowing about it.
+        </div>
+
+        <div class="scroll-item">
+            Finally, let’s talk about <strong>Choosing a family planning method.</strong> 🤔
+        </div>
+
+        <div class="scroll-item">
+            Once you have decided to use family planning, you must choose a method. To make a good decision you must first learn about the different methods, and their advantages and disadvantages.
+        </div>
+
+        <div class="scroll-item">
+            There are 5 main types of family planning methods:
+            <ol style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>Barrier methods:</strong> which prevent pregnancy by keeping the sperm from reaching the egg.</li>
+                <li><strong>Hormonal methods:</strong> which prevent the woman’s ovary from releasing an egg, make it harder for the sperm to reach the egg, and keep the lining of the womb from supporting a pregnancy.</li>
+                <li><strong>IUDs:</strong> which prevent the man’s sperm from fertilizing the woman’s egg.</li>
+                <li><strong>Natural methods:</strong> which help a woman know when she is fertile, so that she can avoid having sex at that time.</li>
+                <li><strong>Permanent methods:</strong> These are operations which make it impossible for a man or a woman to have any children.</li>
+            </ol>
+        </div>
+
+        <div class="scroll-item">
+            These methods of family planning are described on the following pages. As you read about each method, here are some questions you may want to consider:
+        </div>
+
+        <div class="scroll-item">
+            ❓ How well does it prevent pregnancy (its effectiveness)? <br>
+            ❓ How well does it protect against STIs, if at all? <br>
+            ❓ How safe is it? If you have any of the health problems mentioned in this chapter, you may need to avoid some types of family planning methods. <br>
+            ❓ How easy is it to use? <br>
+            ❓ Is your partner willing to use family planning? <br>
+            ❓ What are your personal needs and concerns? For example, do you have all the children you want, or are you breastfeeding your baby? <br>
+            ❓ How much does the method cost? <br>
+            ❓ Is it easy to get? Will you need to visit a health center often? <br>
+            ❓ Will the side effects (the problems the method may cause) create difficulties for you?
+        </div>
+
+        <div class="scroll-item">
+            After reading about these methods, you can get more help with choosing one. It may also help to talk with your partner, other women, or a health worker about different methods.
+            Only you can decide which family planning method is right for you.
+        </div>
+
+        <div class="scroll-item">
+            Now that we have covered the basics, let’s zoom in 🔍 and really understand the <strong>Barrier Methods</strong> of family planning in detail.
+        </div>
+
+        <div class="scroll-item">
+            Imagine a goalie in a football game blocking the ball from the net. That is what Barrier methods do! They prevent pregnancy by <strong>blocking the sperm from reaching the egg</strong>. 🥅
+        </div>
+
+        <div class="scroll-item">
+            Here is the really great thing about them: they do not change the way the woman’s or man’s body works, and they cause very few side effects. Barrier methods are safe if a woman is breastfeeding. 🤱
+        </div>
+
+        <div class="scroll-item">
+            Plus, most of these methods also protect against STIs, including HIV. And when a woman wants to become pregnant? She simply stops using the barrier method. Easy as that!
+        </div>
+
+        <div class="scroll-item">
+            Let's look at the most common ones: <strong>the condom, condoms for women, the diaphragm, and spermicides.</strong>
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">1. The Condom (Male)</span> 🧢
+        </div>
+
+        <div class="scroll-item">
+            The condom is like a narrow bag made of thin rubber that the man wears on his penis during sex. Because the man’s semen stays inside the bag, the sperm cannot enter the woman’s body.
+        </div>
+
+        <div class="scroll-item">
+            Condoms are the <strong>best protection against STIs and HIV</strong>. They can be used alone or along with any other family planning method. You can buy them at many pharmacies and markets, and they are often available at health posts and through AIDS prevention programs.
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">⚠️ Important Warning:</span> If a condom breaks or comes off the penis, the woman should put spermicide in her vagina immediately. If possible, use emergency family planning.
+        </div>
+
+        <div class="scroll-item">
+            Also, be careful not to tear the condom as you open the package! Do not use a new condom if the package is torn or dried out, or if the condom feels stiff or sticky. That means it won't work properly.
+        </div>
+
+        <div class="scroll-item">
+            Timing is everything! The condom must be put on the man’s penis when it is hard, but <strong>before</strong> it touches the woman’s genitals. Even if he doesn't spill his sperm (ejaculate), rubbing his penis on the woman or going inside can still make her pregnant or pass an STI.
+        </div>
+
+        <div class="scroll-item">
+            <strong>How to use a condom correctly:</strong>
+            <ul class="step-list">
+                <li>If the man is not circumcised, pull the foreskin back. Squeeze the tip of the condom and put it on the end of the hard penis.</li>
+                <li>Keep squeezing the tip (this leaves room for the sperm so it doesn't pop!) while unrolling the condom, until it covers all of the penis.</li>
+                <li>After the man ejaculates, he should hold on to the rim of the condom and withdraw from the vagina while his penis is still hard.</li>
+                <li>Take off the condom carefully. Do not let sperm spill or leak.</li>
+                <li>Tie the condom shut and throw it away safely, away from children and animals.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <strong>Let's talk about Lubricants (Making it slippery) 💧</strong><br>
+            Lubricants make the vagina or the condom wet and slippery. They help keep condoms from breaking and can make sex safer and more enjoyable.
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">STOP! Read this:</span> Lubricants should be <strong>water-based</strong>, such as spit (saliva) or K-Y Jelly. Rub it on the sides of the condom after it is on. A drop inside the tip can feel good too.
+        </div>
+
+        <div class="scroll-item">
+            But <strong>NEVER</strong> use cooking oils, baby oil, mineral oil, petroleum gel (like Vaseline), skin lotion, or butter. 🚫 These oils eat away at the rubber and make the condom break easily!
+        </div>
+
+        <div class="scroll-item">
+            <strong>Remember these rules:</strong>
+            <ul>
+                <li>Use a condom <strong>every time</strong> you have sex.</li>
+                <li>If possible, always use <strong>latex</strong> condoms. They are best against HIV. Sheepskin or lambskin ones might not protect against HIV.</li>
+                <li>Keep condoms in a cool, dry place away from sunlight. Old or torn packages mean broken condoms.</li>
+                <li>Use a condom only once. Never reuse!</li>
+                <li>Keep them within reach so you don't have to stop the mood to go find one.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            At first, many couples might not like using them. But once they get used to it, they find benefits! For example, it can actually help some men last longer before they finish. 😉
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">2. The Condom for Women (Female Condoms)</span> 🎀
+        </div>
+
+        <div class="scroll-item">
+            Did you know there are condoms for women too? They are larger than men's condoms and are less likely to break. They fit into the vagina and cover the outer lips.
+        </div>
+
+        <div class="scroll-item">
+            It works best when the man is on top and the woman is on the bottom. You can put it in any time before sex.
+        </div>
+
+        <div class="scroll-item">
+            Usually, use it only once. But... if you absolutely have no other condoms, you <em>can</em> clean it and reuse it up to 5 times. Just never use a male condom and a female condom at the same time! (They will rub and break).
+        </div>
+
+        <div class="scroll-item">
+            It is the most effective method controlled by women for protecting against both pregnancy and STIs. There are different types, like the VA female condom which is more comfortable and quieter.
+        </div>
+
+        <div class="scroll-item">
+            <strong>How to use the female condom:</strong>
+            <ul class="step-list">
+                <li>Carefully open the packet. Find the inner ring at the closed end.</li>
+                <li>Squeeze the inner ring together.</li>
+                <li>Put the inner ring into the vagina and push it up with your finger. The outer ring stays outside.</li>
+                <li>When you have sex, guide the penis through the outer ring.</li>
+                <li>Remove it immediately after sex, before standing up. Squeeze and twist the outer ring to keep the sperm inside. Pull it out gently and throw it away safely.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">3. The Diaphragm</span> 🛁
+        </div>
+
+        <div class="scroll-item">
+            This is a shallow cup made of soft rubber or silicone that a woman wears inside her vagina. It covers the cervix (the opening to the womb) so sperm cannot get in.
+        </div>
+
+        <div class="scroll-item">
+            It works best when used with <strong>spermicide</strong> (a sperm-killing cream). If used correctly, it prevents pregnancy most of the time and gives some protection against STIs.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Important:</strong> You need the right size! A trained health worker can check you to find the perfect fit. Also, check it often for holes—hold it up to the light! If the rubber gets dry, hard, or has a tiny hole, get a new one.
+        </div>
+
+        <div class="scroll-item">
+            You can put it in up to 6 hours before sex. If you have sex again, add more spermicide without taking the diaphragm out.
+        </div>
+
+        <div class="scroll-item">
+            <strong>How to use a diaphragm:</strong>
+            <ul class="step-list">
+                <li>If you have spermicide, squeeze it into the center and spread a little on the edge.</li>
+                <li>Squeeze the diaphragm in half.</li>
+                <li>Open the lips of your vagina with your other hand and push the diaphragm in. It works best if you push it toward your back.</li>
+                <li><strong>The Check:</strong> Put a finger inside and feel for your cervix through the rubber. The cervix feels firm, like the end of your nose. 👃 The diaphragm must cover it!</li>
+                <li>If it fits right, you won't feel it inside you.</li>
+                <li>Leave it in for at least <strong>6 hours</strong> after sex. You can leave it up to 24 hours, but no longer.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            To remove it, hook your finger behind the front rim and pull down and out. Wash with soap and water, dry it, and store it in a clean place.
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">4. Spermicide (The Sperm Killer)</span> 🧪
+        </div>
+
+        <div class="scroll-item">
+            Spermicide comes as foam, tablets, jelly, or cream. It kills the sperm before they can get into the womb.
+        </div>
+
+        <div class="scroll-item">
+            If used alone, it's not super strong. But it is a great helper when used with a diaphragm or condom!
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">Warning:</span> Spermicide does NOT protect against STIs. In fact, it can sometimes irritate the vagina, causing tiny cuts that might allow HIV to pass more easily.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Timing is key! ⏱️</strong>
+            <ul>
+                <li><strong>Tablets:</strong> Put in 10 to 15 minutes <em>before</em> sex.</li>
+                <li><strong>Foam/Jelly:</strong> Put in just before sex.</li>
+                <li>If you wait more than one hour to have sex, add more.</li>
+                <li>Add new spermicide every single time you have sex again.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <strong>How to insert it:</strong>
+            <ul class="step-list">
+                <li>Wash your hands!</li>
+                <li>For foam, shake the container 20 times and fill the applicator. for jelly, squeeze the tube into the applicator. For tablets, unwrap and wet them slightly (do NOT put in your mouth!).</li>
+                <li>Gently put the applicator or tablet into the vagina as far back as it goes.</li>
+                <li>Push the plunger to release it.</li>
+                <li>Leave it in for at least <strong>6 hours</strong> after sex. Do not wash or douche it out!</li>
+            </ul>
+        </div>
+
+        <!-- HORMONAL METHODS -->
+        <div class="scroll-item">
+            Alright class, let's switch gears! ⚙️ Now we are going to talk about a completely different way to plan a family. These are called <span class="highlight">Hormonal Methods</span>.
+        </div>
+
+        <div class="scroll-item">
+            These methods contain special chemical messengers called <strong>hormones</strong> (specifically estrogen and progestin). These are very similar to the hormones a woman already makes in her own body.
+        </div>
+
+        <div class="scroll-item">
+            Hormonal methods come in three main shapes:
+            <ul>
+                <li>💊 <strong>Pills:</strong> which a woman takes every single day.</li>
+                <li>💉 <strong>Injections:</strong> shots given every few months.</li>
+                <li>🩹 <strong>Implants:</strong> tiny rods put into a woman’s arm that last for several years.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">🚨 CRITICAL WARNING:</span> Hormonal methods do <strong>NOT</strong> protect against STIs or HIV. Only barrier methods (like condoms) do that.
+        </div>
+
+        <div class="scroll-item">
+            However, a woman controls these methods completely, and they can often be used without a man knowing.
+        </div>
+
+        <div class="scroll-item">
+            <strong>So, how do they work?</strong> 🧠<br>
+            They work by telling the woman's ovaries to stop releasing eggs. No egg means no baby! They also make the mucus at the opening of the womb very thick, acting like a sticky gate that stops sperm from getting inside.
+        </div>
+
+        <div class="scroll-item">
+            There are two main "flavors" of these methods:
+            <ol>
+                <li><strong>Combination:</strong> These have both estrogen and progestin. Most pills and some injections are like this. They give excellent protection! But... some women can't use them for health reasons or if they are breastfeeding.</li>
+                <li><strong>Progestin-only:</strong> These have only one hormone. These include "Mini-pills," implants, and some injections. These are safer for women who cannot take estrogen or are breastfeeding.</li>
+            </ol>
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">⛔ WHO SHOULD AVOID HORMONAL METHODS?</span><br>
+            Please listen carefully. You should avoid ANY hormonal method if:
+        </div>
+
+        <div class="scroll-item">
+            <ul>
+                <li>You are taking medicines for seizures ("fits"), Tuberculosis (TB), or HIV. These medicines make the hormones weak. You'll need to use a backup method like condoms.</li>
+                <li>You have breast cancer or a hard lump in the breast. (Hormones don't cause cancer, but if you already have it, they can make it worse).</li>
+                <li>You think you might be pregnant or your monthly bleeding is late.</li>
+                <li>You have abnormal bleeding from the vagina. Go see a doctor first!</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <strong>"But what will happen to my body?" (Side Effects)</strong> 🤢<br>
+            Because these hormones mimic pregnancy, you might feel a few things in the first few months:
+            <ul>
+                <li>Nausea (feeling sick)</li>
+                <li>Headaches</li>
+                <li>Swelling of the breasts</li>
+                <li>Weight gain</li>
+                <li>Changes in your monthly bleeding</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            Don't worry! These usually get better after 2 or 3 months. If they really annoy you, go see a health worker.
+        </div>
+
+        <div class="scroll-item">
+            Now, let's zoom in on the most famous one: <span class="highlight">The Pill</span>. 💊
+        </div>
+
+        <div class="scroll-item">
+            <strong>Important Rule:</strong> The pills won't work immediately! For the first <strong>7 days</strong>, you MUST use condoms or another backup method.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Combined Pills (Estrogen + Progestin):</strong><br>
+            These protect you as long as you take one every day. They come in different brands and strengths. Most are "low-dose." Once you pick a brand, try to stick with it! Changing brands can cause side effects.
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">Who should NEVER take Combined Pills?</span><br>
+            Avoid these if you have:
+            <ul>
+                <li>Liver disease or hepatitis (yellow eyes/skin).</li>
+                <li>History of stroke, paralysis, or heart disease.</li>
+                <li>Blood clots in legs, lungs, or brain.</li>
+                <li><strong>Breastfeeding?</strong> Wait until your milk is flowing well (about 3 weeks) before starting.</li>
+                <li><strong>Smoker over 35?</strong> High risk of stroke! 🚬</li>
+                <li><strong>Diabetes or Epilepsy?</strong> You might need a special stronger pill. Ask a doctor.</li>
+                <li><strong>High Blood Pressure?</strong> If you have headaches, get out of breath easily, or feel dizzy often, get checked first.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <strong>Common Side Effects of the Pill:</strong>
+            <ul>
+                <li><strong>Spotting:</strong> Little bits of blood when not on your period. This is common! Taking the pill at the <em>exact same time</em> every day helps stop this.</li>
+                <li><strong>Missed Period:</strong> Sometimes you might skip a period entirely. That is normal. But if you missed pills too, get a pregnancy test.</li>
+                <li><strong>Nausea:</strong> Try taking the pill with food or before sleep.</li>
+                <li><strong>Headaches:</strong> Mild ones are common. BUT... read the warning signs below. 👇</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">🚨 DANGER SIGNS (ACHES) - STOP THE PILL IF:</span>
+            <ul>
+                <li>You have severe headaches with blurred vision (migraines).</li>
+                <li>Weakness or numbness in arms/legs.</li>
+                <li>Severe chest pain or shortness of breath.</li>
+                <li>Severe pain in one leg.</li>
+                <li>Severe pain in the abdomen (stomach).</li>
+            </ul>
+            If any of these happen, use condoms and see a doctor immediately!
+        </div>
+
+        <div class="scroll-item">
+            <strong>How to take the Pill correctly:</strong> 🗓️
+        </div>
+
+        <div class="scroll-item">
+            If you have a <strong>28-Day Packet</strong>: Take one every day. The last 7 pills are usually sugar pills (no hormones) just to keep you in the habit. When you finish, start a new pack immediately.
+        </div>
+
+        <div class="scroll-item">
+            If you have a <strong>21-Day Packet</strong>: Take one every day for 21 days. Then wait 7 days (no pills). Then start a new pack.
+        </div>
+
+        <div class="scroll-item">
+            <strong>When to start?</strong><br>
+            Take the first pill on the first day of your period. You are protected right away! If you start later, you are NOT protected for the first 2 weeks—use condoms!
+        </div>
+
+        <div class="scroll-item">
+            <strong>OH NO! I FORGOT TO TAKE MY PILL! 😱</strong><br>
+            Don't panic. Here are the rules:
+        </div>
+
+        <div class="scroll-item">
+            1️⃣ <strong>If you forget 1 or 2 pills:</strong><br>
+            Take 1 pill AS SOON as you remember. Then take your next pill at the regular time. (This might mean taking 2 pills in one day).
+        </div>
+
+        <div class="scroll-item">
+            2️⃣ <strong>If you forget 3 pills (3 days in a row):</strong><br>
+            Take 1 pill right away. Then take 1 each day as normal. Use condoms for 7 days!
+            <ul>
+                <li>If using a 28-day pack: Skip the sugar pills and start a new pack.</li>
+                <li>If using a 21-day pack: Start a new pack immediately.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            3️⃣ <strong>If you forget MORE than 3 pills:</strong><br>
+            Stop taking them. Wait for your period. Use condoms. Then start a new packet.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Tips for remembering:</strong><br>
+            Tie it to a habit! Take it when you make dinner, or when the sun goes down. Keep the packet where you can see it.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Stomach Troubles?</strong><br>
+            If you vomit within 3 hours of taking the pill, or have bad diarrhea, the pill won't work. Treat it like a missed pill! Use condoms for 7 days.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Stopping the Pill:</strong><br>
+            Want to get pregnant? Just stop when you finish the packet. You can get pregnant right away! Most women get pregnant within the first year of stopping. 👶
+        </div>
+
+        <!-- Minipills, Implants, Injections, IUDs -->
+        <div class="scroll-item">
+            Okay, we aren't done yet! 🚧 We just looked at the "combined" pill. Now let's look at the <span class="highlight">Minipill (Progestin-only Pills)</span>.
+        </div>
+
+        <div class="scroll-item">
+            The minipill is famous for one big reason: <strong>It is safe and effective during breastfeeding.</strong> 🍼
+        </div>
+
+        <div class="scroll-item">
+            Because this pill has NO estrogen (only progestin), it is much safer for women who have bad side effects from combined pills.
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">⚠️ But be careful!</span> If you have any of the health conditions we listed earlier, or if you take medicine for seizures, you should NOT take the minipill.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Side Effects?</strong><br>
+            The most common one is irregular bleeding or spotting. If this bothers you, ibuprofen can sometimes help. Another one is having NO monthly bleeding. If you go more than 45 days without bleeding, check if you are pregnant, but keep taking the pills until you know for sure.
+        </div>
+
+        <div class="scroll-item">
+            <strong>How to take the Minipill:</strong>
+            <ul>
+                <li>If you are <strong>not</strong> breastfeeding (or your period is back), start on Day 1 of your bleeding.</li>
+                <li>If you <strong>are</strong> breastfeeding and have no period, start any day between 6 weeks and 6 months after birth.</li>
+                <li><strong>The Golden Rule:</strong> Take it at the <span class="highlight">SAME TIME</span> every day.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">This is super important:</span> If you are even a <strong>few hours late</strong>, or if you forget for just <strong>one day</strong>, you can get pregnant. The minipill is stricter than the combined pill!
+        </div>
+
+        <div class="scroll-item">
+            When you finish a packet, start the new one the very next day. Do not skip a day!
+        </div>
+
+        <div class="scroll-item">
+            <strong>What if I miss a minipill? 😱</strong><br>
+            Take it as soon as you remember. Take the next one at the regular time (even if it means 2 in a day). <span class="warning">AND use a barrier method (or don't have sex) for 2 days.</span> You might bleed a little because of the lateness.
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">Implants (The Secret Tube)</span> 🩹
+        </div>
+
+        <div class="scroll-item">
+            Implants (like Jadelle, Implanon, Norplant) are small, soft tubes placed <em>under the skin</em> on the inside of your arm. They work like minipills but last for <strong>3 to 5 years!</strong>
+        </div>
+
+        <div class="scroll-item">
+            A trained health worker makes a tiny cut to put them in. <span class="warning">Important:</span> Before you get them, make sure there is a health worker nearby who knows how to <strong>remove</strong> them too! It is harder to take them out than to put them in.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Side Effects:</strong><br>
+            Expect irregular bleeding in the first few months. Or maybe no bleeding at all! This is normal. It just means your body is getting used to the progestin. If it really bothers you, talk to a health worker—sometimes taking pills for a short time helps settle it.
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">Birth Control Injections (The Shot)</span> 💉
+        </div>
+
+        <div class="scroll-item">
+            With this method, you get a shot of hormones every 1 to 3 months. It's great because no one needs to know you are using it!
+        </div>
+
+        <div class="scroll-item">
+            There are two types:
+            <ol>
+                <li><strong>Progestin-only (Depo Provera, Noristerat):</strong> Given every 2-3 months. Good for breastfeeding moms.</li>
+                <li><strong>Combined (Cyclofem, Mesigyna):</strong> Given every month. Contains estrogen too.</li>
+            </ol>
+        </div>
+
+        <div class="scroll-item">
+            <strong>What to expect (Side Effects):</strong><br>
+            With progestin shots, your bleeding will change. You might have light bleeding every day, or it might stop completely after a year. Weight gain is also possible.
+        </div>
+
+        <div class="scroll-item">
+            <strong>The Schedule is Key! 🗓️</strong><br>
+            <ul>
+                <li><strong>Depo Provera:</strong> Every 3 months.</li>
+                <li><strong>Noristerat:</strong> Every 2 months.</li>
+                <li><strong>Cyclofem/Mesigyna:</strong> Every month.</li>
+            </ul>
+            Try not to be late! If you are late, use condoms for 7 days.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Stopping the Shot:</strong><br>
+            You can stop anytime. BUT... beware the <span class="highlight">waiting game</span>. It can take a <strong>year or more</strong> to get pregnant after you stop. Your period might take a long time to come back to normal.
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">Intra-Uterine Devices (The IUD)</span> ⚓
+        </div>
+
+        <div class="scroll-item">
+            The IUD is a small object (often T-shaped) that a trained health worker puts inside your womb. It stops sperm from fertilizing the egg.
+        </div>
+
+        <div class="scroll-item">
+            It can stay there for <strong>10 to 12 years</strong>! It can be made of copper and plastic, or plastic with hormones (Progestin IUD).
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">🚨 Safety Check:</span> IUDs do NOT protect against STIs. In fact, if you get an STI while wearing one, it can lead to a serious infection called PID (Pelvic Inflammatory Disease) which can make it hard to have babies later.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Who should NOT use an IUD?</strong>
+            <ul>
+                <li>If you are pregnant.</li>
+                <li>If you or your partner have other partners (high risk of STIs).</li>
+                <li>If you have very heavy, painful periods (unless using the Progestin IUD).</li>
+                <li>If you are very anemic (low iron blood).</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <strong>Checking the strings:</strong> 🧵<br>
+            Most IUDs have two thread-like strings that hang down into the vagina. After your period, you should check with your finger to make sure you can still feel them. This tells you the IUD is still in the right place!
+        </div>
+        
+        <!-- IUD Checks, Natural Methods, Traditional Methods -->
+        <div class="scroll-item">
+            Now, let's learn <strong>How to check the IUD strings:</strong>
+            <ul class="step-list">
+                <li>Wash your hands thoroughly. 🧼</li>
+                <li>Squat down and reach as far as you can into your vagina with your 2 fingers.</li>
+                <li>Feel for the IUD strings—but <strong>do not pull them!</strong></li>
+                <li>Take out your fingers and wash your hands again.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">🚨 WARNING SIGNS: When to see a doctor!</span><br>
+            A serious infection called <strong>Pelvic Inflammatory Disease (PID)</strong> is the biggest risk with an IUD. This usually happens because an infection was already there when the IUD was put in.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Go to a hospital immediately if:</strong>
+            <ul>
+                <li>Your period is late.</li>
+                <li>You have pain in your lower belly or pain during sex.</li>
+                <li>You have a heavy or bad-smelling discharge from the vagina.</li>
+                <li>You feel feverish or have chills. 🤒</li>
+                <li>The IUD string is missing, or feels shorter/longer than usual.</li>
+                <li>Your partner can feel the plastic IUD (not just the strings) during sex.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <strong>Want to stop?</strong><br>
+            Never pull it out yourself! A health worker must do it. You can get pregnant immediately after it is removed.
+        </div>
+
+        <div class="scroll-item">
+            Alright class, let's put away the devices and medicines for a moment. 🌱 Now we will talk about <strong>Natural Methods of Family Planning</strong>.
+        </div>
+
+        <div class="scroll-item">
+            These methods do not require any chemicals or devices. There are 3 main types:
+            <ol>
+                <li>Breastfeeding (first 6 months only)</li>
+                <li>The Mucus Method</li>
+                <li>The Counting Days Method</li>
+            </ol>
+            <span class="warning">Important:</span> These natural methods do <strong>NOT</strong> protect against STIs or HIV. You still need to protect yourself!
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">1. Breastfeeding (Lactational Amenorrhea Method - LAM)</span> 🤱
+        </div>
+
+        <div class="scroll-item">
+            Did you know breastfeeding can stop your ovaries from releasing an egg? It's free! But it is only effective for the first 6 months, and ONLY if <strong>ALL 3</strong> of these conditions are true:
+        </div>
+
+        <div class="scroll-item">
+            ✅ <strong>Condition 1:</strong> Your baby is less than 6 months old.<br>
+            ✅ <strong>Condition 2:</strong> You have not had your monthly bleeding since giving birth.<br>
+            ✅ <strong>Condition 3:</strong> You are giving your baby <strong>only breast milk</strong>. You feed them whenever they are hungry, day and night (no more than 6 hours between feeds). The baby does NOT sleep through the night without feeding.
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">Stop relying on this method if ANY of these happen:</span>
+            <ul>
+                <li>Baby turns 6 months old.</li>
+                <li>Your period starts.</li>
+                <li>Baby starts eating other food/milk or sleeps for more than 6 hours at night.</li>
+                <li>You are away from the baby for more than 6 hours without pumping milk.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            Now for the other two natural methods: <strong>The Mucus Method and Counting Days.</strong>
+        </div>
+
+        <div class="scroll-item">
+            These require you to be a detective about your own body! 🕵️‍♀️ You need to know exactly when you are fertile (able to make a baby). We call this <strong>"Fertility Awareness."</strong>
+        </div>
+
+        <div class="scroll-item">
+            To make these work, your partner must cooperate! During your fertile days, you must NOT have sex, or use condoms. If he won't wait, these methods won't work.
+        </div>
+
+        <div class="scroll-item">
+            <strong>These methods might NOT work well if:</strong>
+            <ul>
+                <li>You have no control over when you have sex.</li>
+                <li>Your body's signs change every month (irregular periods).</li>
+                <li>You just had a baby or a miscarriage (it's hard to read your body then).</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <strong>The Science of Fertility:</strong> 🔬
+            <ul>
+                <li>A woman releases one egg a month.</li>
+                <li>The egg comes out about 14 days before the next period.</li>
+                <li>The egg lives for 24 hours (1 day/night).</li>
+                <li><strong>But watch out!</strong> Sperm can live inside the woman for up to <strong>2 days</strong> waiting for that egg!</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">2. The Mucus Method (Checking Wetness)</span> 💧
+        </div>
+
+        <div class="scroll-item">
+            Your body makes special wet mucus when you are fertile to help the sperm swim. If you check this every day, you can know when to avoid sex!
+        </div>
+
+        <div class="scroll-item">
+            <strong>How to check:</strong> Wipe the outside of your vagina with a clean finger or tissue.
+            <ul>
+                <li>🚫 <strong>White, dry, sticky mucus:</strong> Not fertile.</li>
+                <li>✅ <strong>Clear, wet, slippery mucus:</strong> FERTILE! (Danger zone for pregnancy).</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <strong>The Rules:</strong>
+            <ul>
+                <li>Do not have sex on any day you feel wetness.</li>
+                <li>Wait until <strong>2 days after</strong> the last slippery day to have sex again.</li>
+                <li>Do not have sex during your period (you might be fertile and not know it!).</li>
+                <li>Do not douche/wash inside—it washes away the clues!</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">3. The Counting Days Method</span> 📅
+        </div>
+
+        <div class="scroll-item">
+            This involves math! 🧮 It only works if your cycle is regular (between 26 and 32 days long). If your cycle changes a lot due to stress or sickness, this method will fail.
+        </div>
+
+        <div class="scroll-item">
+            <strong>The Rule:</strong> You cannot have sex from the <strong>8th day</strong> to the <strong>19th day</strong> of your cycle.
+        </div>
+
+        <div class="scroll-item">
+            <strong>Using Beads to Help:</strong><br>
+            Imagine a necklace with 32 beads.
+            <ul>
+                <li>🔴 <strong>Red Bead:</strong> Day 1 (First day of bleeding).</li>
+                <li>🔵 <strong>6 Blue Beads:</strong> Safe days (usually).</li>
+                <li>⚪ <strong>12 White Beads:</strong> FERTILE DAYS! (Do not have sex).</li>
+                <li>🔵 <strong>13 more Blue Beads:</strong> Safe days again.</li>
+            </ul>
+            Move a ring over one bead each day. If the ring is on WHITE, stay away!
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">Traditional & Home Methods</span> 🛖
+        </div>
+
+        <div class="scroll-item">
+            Every community has traditions. Let's see which ones work and which ones don't!
+        </div>
+
+        <div class="scroll-item">
+            ✅ <strong>Methods that can work (sometimes):</strong>
+            <ul>
+                <li><strong>Withdrawal (Pulling Out):</strong> The man pulls out before he finishes. It is better than nothing, but risky! Sperm can leak out before he finishes.</li>
+                <li><strong>Separating Partners:</strong> In some cultures, couples live apart after a baby is born. This works 100% because... no sex!</li>
+                <li><strong>Sex without Intercourse:</strong> Oral sex or touching. Safe from pregnancy (but oral sex can still pass some STIs, though less risk than intercourse). Anal sex prevents pregnancy but passes HIV very easily.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">🚫 Methods that DO NOT work (Harmful!):</span>
+            <ul>
+                <li><strong>Omens and Magic:</strong> These do not stop biology.</li>
+                <li><strong>Putting herbs/dung in the vagina:</strong> Please don't! This causes bad infections.</li>
+                <li><strong>Douching (Washing out after sex):</strong> Doesn't work. Sperm are too fast—they are already swimming up! 🏊‍♂️</li>
+                <li><strong>Urinating after sex:</strong> Good for preventing bladder infections, but does NOT stop pregnancy.</li>
+            </ul>
+        </div>
+
+        <!-- NEW CONTINUATION: Permanent Methods, Choice, Emergency, Community -->
+        <div class="scroll-item">
+            Wow, we have covered so many ways to plan a family! But there are still a few more specialized options we need to discuss.
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">Permanent Methods (The "Forever" Decision)</span> 🛑
+        </div>
+
+        <div class="scroll-item">
+            These are special operations for people who are <strong>100% sure</strong> they never want any more children. Since these are permanent, you must be absolutely certain!
+        </div>
+
+        <div class="scroll-item">
+            <strong>1. The Operation for Men (Vasectomy) ✂️</strong><br>
+            This is a simple operation where the tubes carrying sperm are cut.
+            <ul>
+                <li>It's fast and simple.</li>
+                <li>It does NOT change a man's ability to have sex or feel pleasure. He still ejaculates fluid, but there are no sperm in it!</li>
+                <li><span class="warning">Important:</span> Sperm can hide in the tubes for up to <strong>12 weeks</strong> after the operation. You MUST use another method (like condoms) during that time.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <strong>2. The Operation for Women (Tubal Ligation) 🎀</strong><br>
+            This is where the woman's tubes (which carry the eggs) are cut or tied.
+            <ul>
+                <li>It takes about 30 minutes.</li>
+                <li>It does NOT change her monthly bleeding or her ability to enjoy sex.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">REMEMBER:</span> These operations do NOT protect against STIs or HIV. Only barrier methods do that.
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">New & Future Methods</span> 🚀
+        </div>
+
+        <div class="scroll-item">
+            Science is always inventing new things! Here are some newer methods you might see (though they can be expensive):
+            <ul>
+                <li><strong>The Patch:</strong> A sticky plastic square you put on your skin. Use it for 3 weeks, take it off for 1 week (for your period).</li>
+                <li><strong>Once-a-week Pill:</strong> Taken only once a week! But it's less effective than the daily pill.</li>
+                <li><strong>Vaginal Rings:</strong> A ring you put inside the vagina yourself. It releases hormones and lasts from 1 month to 1 year.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">Choosing the Best Method for YOU</span> 🤔
+        </div>
+
+        <div class="scroll-item">
+            The "best" method is simply the one <em>you</em> are most comfortable using! Let's play a game of <strong>"What if..."</strong> to help you decide.
+        </div>
+
+        <div class="scroll-item decision-card">
+            <strong>Scenario: "I want to keep having normal monthly bleeding."</strong><br>
+            <span class="prefer">✅ You might prefer:</span> Barrier methods, IUD.<br>
+            <span class="avoid">❌ You might avoid:</span> Hormonal methods (they often change bleeding).
+        </div>
+
+        <div class="scroll-item decision-card">
+            <strong>Scenario: "I hate swallowing pills or doing something every day."</strong><br>
+            <span class="prefer">✅ You might prefer:</span> Implants, Injections, IUD.<br>
+            <span class="avoid">❌ You might avoid:</span> Combined pill, Mini-pill, Natural methods.
+        </div>
+
+        <div class="scroll-item decision-card">
+            <strong>Scenario: "My partner does not want me to use family planning."</strong><br>
+            <span class="prefer">✅ You might prefer:</span> Injections, Implants, IUD (Methods he can't see).<br>
+            <span class="avoid">❌ You might avoid:</span> Barrier methods, Pills (he might find them), Natural methods.
+        </div>
+
+        <div class="scroll-item decision-card">
+            <strong>Scenario: "I don't want to put things inside my body (vagina/womb)."</strong><br>
+            <span class="prefer">✅ You might prefer:</span> Hormonal methods (pills/shots), Male condom, Natural methods.<br>
+            <span class="avoid">❌ You might avoid:</span> Diaphragm, Female condom, IUD.
+        </div>
+
+        <div class="scroll-item decision-card">
+            <strong>Scenario: "I want to have a child within a year."</strong><br>
+            <span class="prefer">✅ You might prefer:</span> Barrier methods, Pills, Natural methods (easy to stop!).<br>
+            <span class="avoid">❌ You might avoid:</span> Implants, Injections (fertility takes time to return), IUD, Sterilization.
+        </div>
+
+        <div class="scroll-item decision-card">
+            <strong>Scenario: "I think my partner has sex with others (STI Risk)."</strong><br>
+            <span class="prefer">✅ You might prefer:</span> Male or Female Condom.<br>
+            <span class="avoid">❌ You might avoid:</span> Any Hormonal method, Natural methods, IUD (Infection risk!).
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">Emergency Methods (The "Backup Plan")</span> 🆘
+        </div>
+
+        <div class="scroll-item">
+            Uh oh! Did you have unprotected sex? Or did the condom break? Don't panic. There are emergency methods.
+        </div>
+
+        <div class="scroll-item">
+            <strong>1. Emergency Pills (Morning After Pill):</strong><br>
+            These are high-dose hormone pills. You MUST take them within <strong>5 days</strong> of unprotected sex. The sooner, the better!
+        </div>
+
+        <div class="scroll-item">
+            <strong>2. Emergency IUD:</strong><br>
+            A Copper-T IUD can be inserted by a health worker within 5 days of unprotected sex. It prevents the egg from attaching.
+        </div>
+
+        <div class="scroll-item">
+            <span class="warning">Note:</span> If your next period doesn't come within 2 weeks after using these, get a pregnancy test!
+        </div>
+
+        <div class="scroll-item">
+            <span class="highlight">Working for Change (Be a Hero!)</span> 🦸‍♀️
+        </div>
+
+        <div class="scroll-item">
+            Sometimes women want to plan their families but can't because of cost, lack of doctors, or unsupportive husbands. You can help change this in your community!
+        </div>
+
+        <div class="scroll-item">
+            <ul>
+                <li><strong>Provide Education:</strong> Teach boys and men too! Show them that family planning helps them take better care of their families.</li>
+                <li><strong>Lower Costs:</strong> Encourage local clinics to offer affordable options.</li>
+                <li><strong>Male Outreach:</strong> Help men understand that having fewer children isn't "unmanly"—it's responsible!</li>
+                <li><strong>Respect Religion:</strong> Explain family planning in ways that respect local beliefs.</li>
+            </ul>
+        </div>
+
+        <div class="scroll-item">
+            Remember: Family planning improves the quality of life for EVERYONE in the community! 🌍
+        </div>
+
+        <div class="scroll-item">
+            And that brings us to the end of our journey through these methods!
+        </div>
+
+        <!-- VIP Continuous Ending -->
+        <div class="scroll-item vip-container">
+            <p style="font-size: 28px; margin-bottom: 20px;">Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000).</p>
+            <p>For more details click below</p>
+            <div style="font-size: 40px; margin: 10px 0;">👇</div>
+            
+            <a href="https://tinyurl.com/2dbtvx2b" class="vip-btn" target="_blank">
+                click Here
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // Scroll Animation Logic
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        const scrollItems = document.querySelectorAll('.scroll-item, .logo-container');
+        scrollItems.forEach(item => {
+            observer.observe(item);
+        });
+
+        // Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+      </html>
